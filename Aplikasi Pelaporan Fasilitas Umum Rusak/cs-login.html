@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Login CS - Sistem Pelaporan</title>
+	<script src="https://cdn.tailwindcss.com"></script>
+	<style>
+		/* kecilkan input default Tailwind untuk tampilan konsisten */
+		.input-like { @apply w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-300; }
+	</style>
+</head>
+<body class="min-h-screen bg-slate-50 flex items-center justify-center">
+	<main class="w-full max-w-4xl mx-auto p-6">
+		<div class="bg-white rounded-2xl shadow-lg overflow-hidden grid grid-cols-1 md:grid-cols-2">
+			<!-- Sisi visual -->
+			<section class="hidden md:flex flex-col items-center justify-center p-8 bg-gradient-to-br from-blue-600 to-indigo-600 text-white">
+				<div class="mb-6">
+					<!-- Logo sederhana -->
+					<div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center text-2xl font-semibold">CS</div>
+				</div>
+				<h2 class="text-2xl font-bold mb-2">Selamat Datang, CS</h2>
+				<p class="text-sm text-white/90 max-w-xs text-center">Masuk untuk melihat dan menindaklanjuti laporan warga. Pastikan kredensial Anda aman.</p>
+			</section>
+
+			<!-- Sisi form -->
+			<section class="p-8">
+				<div class="max-w-md mx-auto">
+					<header class="mb-6">
+						<h1 class="text-lg font-semibold">Login Customer Service</h1>
+						<p class="text-sm text-slate-500">Masuk dengan akun CS Anda untuk mengakses dashboard.</p>
+					</header>
+
+					<form id="loginForm" class="space-y-4" novalidate>
+						<div>
+							<label for="username" class="block text-sm font-medium text-slate-700">Email atau Username</label>
+							<input id="username" name="username" type="text" class="input-like mt-2" placeholder="cs@example.com" autocomplete="username" required aria-required="true" />
+						</div>
+
+						<div>
+							<label for="password" class="block text-sm font-medium text-slate-700">Kata Sandi</label>
+							<div class="mt-2 relative">
+								<input id="password" name="password" type="password" class="input-like pr-12" placeholder="Masukkan kata sandi" autocomplete="current-password" required aria-required="true" />
+								<button type="button" id="togglePwd" aria-label="Tampilkan kata sandi" class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700">
+									<!-- simple eye icon (text) -->
+									Tampil
+								</button>
+							</div>
+						</div>
+
+						<div class="flex items-center justify-between">
+							<label class="inline-flex items-center text-sm">
+								<input id="remember" type="checkbox" class="mr-2" />
+								<span class="text-slate-600">Ingat saya</span>
+							</label>
+							<a href="#" class="text-sm text-blue-600 hover:underline">Lupa kata sandi?</a>
+						</div>
+
+						<div id="errMsg" class="text-sm text-red-600" role="alert" style="display:none;"></div>
+
+						<div class="flex gap-3 mt-2">
+							<button type="submit" class="flex-1 inline-flex items-center justify-center rounded-md bg-blue-600 text-white px-4 py-2 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-300">
+								Masuk
+							</button>
+							<a href="index.html" class="flex-1 inline-flex items-center justify-center rounded-md border border-slate-200 text-slate-700 px-4 py-2 hover:bg-slate-50">Kembali</a>
+						</div>
+
+						<p class="text-xs text-slate-400 mt-3">Catatan: Ini demo login sederhana. Untuk produksi gunakan autentikasi server dan enkripsi yang sesuai.</p>
+					</form>
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<script>
+		// Hardcoded demo credentials (ubah sesuai kebutuhan)
+		const DEMO_USER = 'cs@gmail.com';
+		const DEMO_PASS = '123';
+
+		// fokus otomatis pada username
+		document.getElementById('username').focus();
+
+		// toggle show/hide password (simple)
+		const pwdInput = document.getElementById('password');
+		const toggleBtn = document.getElementById('togglePwd');
+		let pwdVisible = false;
+		toggleBtn.addEventListener('click', () => {
+			pwdVisible = !pwdVisible;
+			pwdInput.type = pwdVisible ? 'text' : 'password';
+			toggleBtn.textContent = pwdVisible ? 'Sembunyi' : 'Tampil';
+			toggleBtn.setAttribute('aria-pressed', String(pwdVisible));
+		});
+
+		document.getElementById('loginForm').addEventListener('submit', function (e) {
+			e.preventDefault();
+			const u = document.getElementById('username').value.trim();
+			const p = pwdInput.value;
+			const err = document.getElementById('errMsg');
+
+			// simple validation
+			if (!u || !p) {
+				err.textContent = 'Mohon isi semua bidang.';
+				err.style.display = 'block';
+				return;
+			}
+
+			if (u === DEMO_USER && p === DEMO_PASS) {
+				// set flag autentikasi CS
+				localStorage.setItem('csAuth', 'true');
+
+				// jika user memilih "ingat saya", simpan user (demo)
+				if (document.getElementById('remember').checked) {
+					localStorage.setItem('csUser', u);
+				} else {
+					localStorage.removeItem('csUser');
+				}
+
+				// redirect ke halaman CS yang diminta
+				window.location.href = 'cs.html';
+			} else {
+				err.textContent = 'Username atau password salah.';
+				err.style.display = 'block';
+			}
+		});
+
+		// prefill username jika disimpan (ingat saya)
+		const saved = localStorage.getItem('csUser');
+		if (saved) {
+			document.getElementById('username').value = saved;
+			document.getElementById('remember').checked = true;
+		}
+	</script>
+</body>
+</html>

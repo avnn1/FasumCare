@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Fasilitas Umum - Pelayanan Masyarakat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body class="cs-page">
+    <!-- tambahkan tombol navigasi Beranda di kiri atas -->
+    <button class="top-left-nav js-nav ghost" data-href="index.html" aria-label="Kembali ke Beranda">User</button>
+
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-br from-blue-600 to-blue-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+            <div class="text-center">
+                <h1 class="mb-6">
+                    Laporan Fasilitas Umum Rusak
+                </h1>
+                <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                    Hasil Dari Laporan Masyarakat Tentang Fasilitas Umum Rusak di Kota
+                </p>
+                <!-- Buat Laporan dinonaktifkan pada halaman CS (read-only) -->
+            </div>
+
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="text-center">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-500 rounded-full mb-4">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    </div>
+                    <h3 class="mb-2">Lokasi Dari Laporan</h3>
+                    <p class="text-blue-100">
+                        Lihat Lokasi Detail Fasilitas Yang Dilaporkan Rusak
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-500 rounded-full mb-4">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    </div>
+                    <h3 class="mb-2">Laporan Masalah Dari Masyarakat</h3>
+                    <p class="text-blue-100">
+                        Tanggapi Laporan Di Deskripsi Dan Foto Dengan Bijak
+                    </p>
+                </div>
+                <div class="text-center">
+                    <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-500 rounded-full mb-4">
+                        <svg class="icon icon-lg" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                    <h3 class="mb-2">Update Progress</h3>
+                    <p class="text-blue-100">
+                        Update Status Penanganan Laporan Secara Berkala
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-slate-600 mb-1">Menunggu</p>
+                        <p class="text-3xl font-bold text-amber-600" id="stat-pending">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center">
+                        <svg class="icon text-amber-600" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-slate-600 mb-1">Dalam Proses</p>
+                        <p class="text-3xl font-bold text-blue-600" id="stat-in-progress">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                        <svg class="icon text-blue-600" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    </div>
+                </div>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-slate-600 mb-1">Selesai</p>
+                        <p class="text-3xl font-bold text-green-600" id="stat-resolved">0</p>
+                    </div>
+                    <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                        <svg class="icon text-green-600" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reports Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="mb-8">
+            <h2>Daftar Laporan</h2>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <div class="relative flex-1">
+                    <svg class="icon absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.35-4.35"></path></svg>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Cari laporan..."
+                        class="input pl-10"
+                        onkeyup="filterReports()"
+                    />
+                </div>
+                <select id="filterStatus" class="select w-full sm:w-48" onchange="filterReports()">
+                    <option value="all">Semua Status</option>
+                    <option value="pending">Menunggu</option>
+                    <option value="in-progress">Dalam Proses</option>
+                    <option value="resolved">Selesai</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="reportsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Reports will be inserted here by JavaScript -->
+        </div>
+
+        <div id="noReports" class="text-center py-12" style="display: none;">
+            <p class="text-slate-500">Tidak ada laporan yang ditemukan</p>
+        </div>
+    </div>
+
+    <!-- logo loader moved to app.js or kept separately; ensure app.js is included -->
+    <script src="app.js" defer></script>
+    <script>
+/* real-time sync: saat localStorage(pl_reports_v1) berubah di tab lain (mis. User hapus / CS update),
+   coba terapkan perubahan ke UI CS tanpa mereload seluruh halaman.
+   Hanya menyentuh tombol/perilaku update status di CS, tombol Hapus tetap di User/index.
+*/
+window.addEventListener('storage', (e) => {
+  if (e.key !== 'pl_reports_v1') return;
+  try {
+    const data = JSON.parse(e.newValue || '[]');
+    // jika cs.js expose renderAll dan menggunakan variable reports di global scope
+    if (typeof window.renderAll === 'function') {
+      try { window.reports = data; } catch(_) { /* ignore */ }
+      window.renderAll();
+      if (typeof window.renderNotifications === 'function') window.renderNotifications();
+      return;
+    }
+  } catch (err) {
+    // fallthrough ke reload
+  }
+  // fallback: refresh page to reflect latest data
+  try { window.location.reload(); } catch(_) { /* ignore */ }
+});
+</script>
+</body>
+</html>
