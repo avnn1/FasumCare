@@ -31,6 +31,14 @@ FasumCare/
 └── Aplikasi Pelaporan Fasilitas Umum Rusak/
     ├── index.html        # Halaman utama pelaporan publik
     ├── app.js            # Logika formulir pelaporan masyarakat
+
+    🚀 Cara Menjalankan
+Clone repository ini:
+bash
+git clone https://github.com/avnn1/FasumCare.git
+Buka folder Aplikasi Pelaporan Fasilitas Umum Rusak.
+Buka file index.html di browser pilihan Anda untuk mengakses portal masyarakat.
+Buka file cs-login.html untuk mengakses portal login petugas CS.
     ├── cs-login.html     # Halaman login portal CS / Admin
     ├── cs.html           # Dashboard manajemen laporan CS
     ├── cs.js             # Logika pengelolaan & status laporan CS
